@@ -1,0 +1,27 @@
+{
+  "name": "advent-of-code",
+  "private": true,
+  "version": "1.0.0",
+  "description": "My Advent of Code solutions",
+  "type": "module",
+  "scripts": {
+    "puzzle": "tsx tools/puzzle.ts",
+    "solve": "tsx tools/solve.ts",
+    "dev": "tsx watch tools/solve.ts",
+    "check": "tsx tools/check.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samsamann/advent-of-code.git"
+  },
+  "author": "samsamann",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "prettier": "3.6.2",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3"
+  }
+}
