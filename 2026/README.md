@@ -2,4 +2,4 @@
 
 ## Progress
 
-- [Puzzle 1](./puzzle01): ⭐
+- [Puzzle 1](./puzzle01): ⭐⭐
