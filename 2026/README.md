@@ -3,3 +3,4 @@
 ## Progress
 
 - [Puzzle 1](./puzzle01): ⭐⭐
+- [Puzzle 2](./puzzle02): ⭐
