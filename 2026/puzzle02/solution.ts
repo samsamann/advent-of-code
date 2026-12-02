@@ -34,5 +34,27 @@ export function part1(input: string): number | string {
 }
 
 export function part2(input: string): number | string {
-  return 0
+  let instructions = input.split('');
+  let trackedWaypoint = 'r'
+
+  let distance = 0
+  let length = 6
+
+  while (instructions.length > 0) {
+    const count = instructions.filter((i) => i === trackedWaypoint).length;
+    distance += length + (count > 1 ? (count - 1) * 6 : 0);
+    instructions = instructions.filter((i) => i !== trackedWaypoint)
+
+    const currentPos = waypoints.indexOf(trackedWaypoint)!
+    length = 6
+    for (let index = 1; index <= waypoints.length; index++) {
+      const element = waypoints.at(currentPos - index)
+      if (element && instructions.includes(element)) {
+        trackedWaypoint = element
+        length -= index
+        break
+      }
+    }
+  }
+  return distance
 }
