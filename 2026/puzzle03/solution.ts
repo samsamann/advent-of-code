@@ -1,22 +1,7 @@
-export function part1(input: string): number | string {
-  const rows = input.split('\n')
+import { group } from "console";
 
-  const map: string[][] = [];
-  for (let y = 0; y < rows.length; y++) {
-    const row = rows[y]
-    if (!row) {
-      continue
-    }
-    map.push([])
-    const cols = row.split('');
-    for (let x = 0; x < cols.length; x++) {
-      const col = cols[x];
-      if (!col) {
-        continue
-      }
-      map.at(y)?.push(col)
-    }
-  }
+export function part1(input: string): number | string {
+  const map = createGrid(input)
 
 
   let countSquares = 0
@@ -48,5 +33,58 @@ export function part1(input: string): number | string {
 }
 
 export function part2(input: string): number | string {
-  return 0
+  const grid = createGrid(input);
+
+  let countSquares = 0
+  for (let y = 0; y < grid.length; y++) {
+    const row = grid.at(y)!;
+    
+    for (let x = 0; x < row.length; x++) {
+      const cell = row[x];
+      if (cell !== '#') {
+        continue
+      }
+      
+      for (let k = 0; y + k < row.length; k++) {
+        const nextRow = grid[y + k]
+        for (let i = 1; x + i < grid.length; i++) {
+          const nextCell = nextRow?.[x + i]
+          if (nextCell && nextCell === '#' && x + i - k >= 0) {
+            const nextYTree = grid.at(y + k + i)?.at(x + i - k)
+            if (nextYTree && nextYTree === '#' && x - k >= 0) {
+              const nextYBackX = grid.at(y + i)?.at(x - k)
+              if (nextYBackX && nextYBackX === '#') {
+                countSquares++
+              }
+          }
+        }
+        }
+      }
+    }
+  }
+
+  return countSquares
+}
+
+
+function createGrid(input: string): string[][] {
+  const rows = input.split('\n')
+
+  const gird: string[][] = [];
+  for (let y = 0; y < rows.length; y++) {
+    const row = rows[y]
+    if (!row) {
+      continue
+    }
+    gird.push([])
+    const cols = row.split('');
+    for (let x = 0; x < cols.length; x++) {
+      const col = cols[x];
+      if (!col) {
+        continue
+      }
+      gird.at(y)?.push(col)
+    }
+  }
+  return gird
 }
