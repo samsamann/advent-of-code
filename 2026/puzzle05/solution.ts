@@ -60,9 +60,32 @@ export function part1(input: string): number | string {
   return sum.values().reduce((p, c) => p + c)
 }
 
+const MAX_VAL = 9999
+
 export function part2(input: string): number | string {
-  return 0
+  const buttons = parseInput(input)
+
+  const sum = new Set<number>();
+
+  
+  for (let index = 0; index < buttons.length; index++) {
+    next([...buttons], 0, buttons[0]!, sum)
+  }
+  return sum.values().reduce((p, c) => p + c)
 }
+
+function next(buttons: Button[], currentVal: number, currentButton: Button, numbers: Set<number>) {
+  const newVal = pressButton(currentVal, currentButton)
+  if (newVal === 0 || newVal > MAX_VAL || numbers.has(newVal)) {
+    return
+  }
+  numbers.add(newVal)
+
+  for (let index = 0; index < buttons.length; index++) {
+    next(buttons, newVal, buttons[index]!, numbers)
+  } 
+}
+
 
 function parseInput(input: string): Button[] {
   return [...input.matchAll(regex)].map((r) => mapStringToButton(r[1] ?? ''))
